@@ -10,6 +10,7 @@ interface Props {
 
 const { post } = Astro.props;
 const readingTime = getPostReadingTime(post);
+const base = import.meta.env.BASE_URL;
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   year: "numeric",
@@ -25,13 +26,13 @@ const updatedDate = post.data.updatedDate
 
 <BaseLayout title={post.data.title} description={post.data.description}>
   <article class="container article">
-    <a class="back-link" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}article/`}>← All articles</a>
+    <a class="back-link" href={`${base.replace(/\/?$/, "/")}article/`}>← All articles</a>
 
     <header class="article-header">
       {post.data.categories.length > 0 && (
         <nav class="categories" aria-label="Article categories">
           {post.data.categories.map((category) => (
-            <a href={`/article/category/${slugify(category)}/`}>
+            <a href={`${base.replace(/\/?$/, "/")}article/category/${slugify(category)}/`}>
               {category}
             </a>
           ))}
@@ -63,7 +64,7 @@ const updatedDate = post.data.updatedDate
         <ul class="tags" aria-label="Article tags">
           {post.data.tags.map((tag) => (
             <li>
-              <a href={`/article/tag/${slugify(tag)}/`}>#{tag}</a>
+              <a href={`${base.replace(/\/?$/, "/")}article/tag/${slugify(tag)}/`}>#{tag}</a>
             </li>
           ))}
         </ul>
@@ -75,7 +76,7 @@ const updatedDate = post.data.updatedDate
     </div>
 
     <footer class="article-footer">
-      <a class="back-link" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}article/`}>← Back to all articles</a>
+      <a class="back-link" href={`${base.replace(/\/?$/, "/")}article/`}>← Back to all articles</a>
     </footer>
   </article>
 </BaseLayout>
@@ -167,3 +168,4 @@ const updatedDate = post.data.updatedDate
     border-top: 1px solid var(--color-border);
   }
 </style>
+/

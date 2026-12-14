@@ -1,3 +1,4 @@
+
 ---
 import type { BlogPost } from "../lib/blog";
 import { getPostReadingTime, slugify } from "../lib/blog";
@@ -8,11 +9,17 @@ interface Props {
 
 const { post } = Astro.props;
 const readingTime = getPostReadingTime(post);
+
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
 const formattedDate = new Intl.DateTimeFormat("en", {
   year: "numeric",
   month: "short",
   day: "numeric"
 }).format(post.data.pubDate);
+
 const categories = post.data.categories.map(slugify);
 const tags = post.data.tags.map(slugify);
 ---
@@ -27,20 +34,34 @@ const tags = post.data.tags.map(slugify);
   {post.data.categories.length > 0 && (
     <div class="categories">
       {post.data.categories.map((category) => (
-        <a href={`/article/category/${slugify(category)}/`}>{category}</a>
+        <a href={`${base}article/category/${slugify(category)}/`}>
+          {category}
+        </a>
       ))}
     </div>
   )}
-  <h2><a class="card-title" href={`/article/${post.id}/`}>{post.data.title}</a></h2>
+
+  <h2>
+    <a class="card-title" href={`${base}article/${post.id}/`}>
+      {post.data.title}
+    </a>
+  </h2>
+
   <p class="description">{post.data.description}</p>
+
   <div class="metadata">
-    <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+    <time datetime={post.data.pubDate.toISOString()}>
+      {formattedDate}
+    </time>
     <span>{readingTime.label}</span>
   </div>
+
   {post.data.tags.length > 0 && (
     <ul class="tags">
       {post.data.tags.map((tag) => (
-        <li><a href={`/article/tag/${slugify(tag)}/`}>#{tag}</a></li>
+        <li>
+          <a href={`${base}article/tag/${slugify(tag)}/`}>#{tag}</a>
+        </li>
       ))}
     </ul>
   )}

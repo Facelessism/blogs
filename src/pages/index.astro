@@ -8,9 +8,8 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 
 <BaseLayout title="Home" description="Articles, ideas, and technical notes.">
   <section class="container hero">
-    <p class="eyebrow">THE BLOG</p>
-    <h1>Ideas worth exploring.</h1>
-    <p class="intro">Articles, experiments, and lessons learned along the way.</p>
+    <h1>MY BLOGS</h1>
+    <p class="intro">Articles, experiments, lessons and memoirs from my journey</p>
     <a class="browse-link" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}article/`}>Browse all articles <span aria-hidden="true">→</span></a>
   </section>
   <section class="container latest">
